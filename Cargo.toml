@@ -1,0 +1,17 @@
+[workspace]
+members = ["contracts/custom_token", "contracts/secure_escrow"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+soroban-sdk = { version = "21", features = ["alloc"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
